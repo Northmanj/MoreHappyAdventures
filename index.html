@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover Kenya with More Happy Adventures: thoughtfully crafted private safaris, coastal escapes and executive travel.">
+  <meta name="theme-color" content="#0A3622">
+  <title>More Happy Adventures | Kenya, Considered</title>
+  <link rel="icon" type="image/jpeg" href="MoreHappyLogo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script type="module" src="assets/js/site.js"></script>
+</head>
+<body class="bg-white text-[#212529] antialiased">
+  <header class="glass-nav sticky top-0 z-40 text-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8" aria-label="Main navigation">
+      <a href="index.html" class="flex shrink-0 items-center gap-3" aria-label="More Happy Adventures home">
+        <img class="h-14 w-14 rounded-xl bg-white object-contain" src="MoreHappyLogo.jpeg" alt="More Happy Adventures logo" width="56" height="56">
+        <span class="max-w-36 text-sm font-extrabold leading-tight tracking-wide text-white sm:max-w-none">More Happy<br class="sm:hidden"> Adventures</span>
+      </a>
+      <div class="hidden items-center gap-7 text-sm font-medium md:flex">
+        <a class="transition hover:text-[#D4AF37]" href="packages.html">Journeys</a>
+        <a class="transition hover:text-[#D4AF37]" href="about.html">Our story</a>
+        <a class="transition hover:text-[#D4AF37]" href="contact.html">Contact</a>
+      </div>
+      <div class="ml-auto flex items-center gap-3">
+        <label class="sr-only" for="currency-selector">Display currency</label>
+        <select id="currency-selector" class="rounded-lg border border-white/25 bg-white/10 px-2 py-2 text-xs font-semibold text-white focus-visible:outline-[#D4AF37] [&>option]:text-[#212529]" aria-label="Choose display currency">
+          <option value="USD">USD $</option><option value="KES">KES Ksh</option><option value="EUR">EUR €</option>
+        </select>
+        <a href="booking.html" class="gold-button hidden rounded-lg px-4 py-2.5 text-sm font-bold sm:inline-flex">Plan your trip</a>
+        <button id="mobile-menu-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/25 md:hidden" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="mobile-menu border-t border-white/10 px-5 pb-4 md:hidden" hidden>
+      <div class="mx-auto grid max-w-7xl gap-1 text-sm font-medium">
+        <a class="rounded-lg px-3 py-3 hover:bg-white/10" href="packages.html">Journeys</a><a class="rounded-lg px-3 py-3 hover:bg-white/10" href="about.html">Our story</a><a class="rounded-lg px-3 py-3 hover:bg-white/10" href="contact.html">Contact</a><a class="rounded-lg px-3 py-3 text-[#D4AF37]" href="booking.html">Plan your trip <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-home relative flex min-h-[680px] items-center text-white md:min-h-[760px]">
+      <div class="mx-auto w-full max-w-7xl px-5 py-24 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="mb-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-[#E9CF71]"><span class="h-px w-10 bg-[#D4AF37]"></span>More Adventures, More Tours, More Happy</p>
+          <h1 class="text-5xl font-semibold leading-[1.08] tracking-tight md:text-7xl">Kenya, <span class="font-normal italic">Adventures</span></h1>
+          <p class="mt-7 max-w-xl text-base leading-8 text-white/85 md:text-lg">From the first golden light on the Mara to slow afternoons by the Indian Ocean, we make every mile meaningful.</p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a class="gold-button inline-flex items-center gap-3 rounded-lg px-6 py-3.5 text-sm font-bold" href="packages.html">Explore our journeys <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="rounded-lg border border-white/60 px-6 py-3.5 text-sm font-semibold transition hover:bg-white hover:text-[#0A3622]" href="about.html">Why travel with us</a>
+          </div>
+        </div>
+      </div>
+      <div class="absolute bottom-7 right-8 hidden items-center gap-3 text-xs tracking-widest text-white/70 lg:flex"><span class="h-px w-12 bg-[#D4AF37]"></span>THE MASAI MARA, KENYA</div>
+    </section>
+
+    <section class="relative z-10 mx-auto -mt-10 max-w-7xl px-5 lg:px-8" aria-labelledby="find-journey-heading">
+      <form action="packages.html" method="get" class="grid gap-4 rounded-2xl bg-white p-5 shadow-[0_18px_60px_rgba(10,54,34,0.16)] md:grid-cols-[1.3fr_1fr_1fr_auto] md:items-end md:p-7">
+        <div><label id="find-journey-heading" for="journey-search" class="mb-2 block text-xs font-bold uppercase tracking-wider text-stone-500">Where would you like to go?</label><input id="journey-search" name="search" class="form-control" type="search" placeholder="Try Maasai Mara or Diani"></div>
+        <div><label for="journey-type" class="mb-2 block text-xs font-bold uppercase tracking-wider text-stone-500">Journey style</label><select id="journey-type" name="category" class="form-control"><option value="all">All experiences</option><option value="safari">Safari</option><option value="coast">Coast</option><option value="adventure">Adventure</option></select></div>
+        <div><label for="journey-guests" class="mb-2 block text-xs font-bold uppercase tracking-wider text-stone-500">Travellers</label><select id="journey-guests" name="guests" class="form-control"><option>Any group size</option><option>1–2 guests</option><option>3–5 guests</option><option>6+ guests</option></select></div>
+        <button class="forest-button rounded-xl px-6 py-3.5 font-bold" type="submit"><i class="fa-solid fa-magnifying-glass mr-2" aria-hidden="true"></i>Find a journey</button>
+      </form>
+    </section>
+
+    <section class="section-space mx-auto max-w-7xl px-5 lg:px-8" aria-labelledby="featured-heading">
+      <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div><p class="eyebrow">Made for your kind of wild</p><h2 id="featured-heading" class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Journeys worth taking slowly.</h2><p class="mt-3 max-w-xl text-sm leading-7 text-stone-600">Small details, thoughtful hosts and Kenya at its most unforgettable.</p></div>
+        <a class="text-sm font-bold text-[#0A3622] hover:text-[#9b780c]" href="packages.html">View all journeys <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3" data-package-grid></div>
+    </section>
+
+    <section class="bg-[#F8F9FA] section-space" aria-labelledby="video-highlights-heading">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="mb-10 max-w-2xl"><p class="eyebrow">See Kenya with us</p><h2 id="video-highlights-heading" class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Moments from More Happy.</h2><p class="mt-4 text-sm leading-7 text-stone-600">A few moving snapshots from our adventures. Choose a video to play.</p></div>
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5">
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-sm"><video class="aspect-[9/16] w-full bg-[#062719] object-cover" controls playsinline preload="none" aria-label="More Happy Adventures video 1"><source src="MoreHappy/Video1.mp4" type="video/mp4">Your browser does not support embedded videos.</video><figcaption class="p-3 text-xs font-semibold text-stone-700">Adventure 1</figcaption></figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-sm"><video class="aspect-[9/16] w-full bg-[#062719] object-cover" controls playsinline preload="none" aria-label="More Happy Adventures video 2"><source src="MoreHappy/Video2.mp4" type="video/mp4">Your browser does not support embedded videos.</video><figcaption class="p-3 text-xs font-semibold text-stone-700">Adventure 2</figcaption></figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-sm"><video class="aspect-[9/16] w-full bg-[#062719] object-cover" controls playsinline preload="none" aria-label="More Happy Adventures video 3"><source src="MoreHappy/Video3.mp4" type="video/mp4">Your browser does not support embedded videos.</video><figcaption class="p-3 text-xs font-semibold text-stone-700">Adventure 3</figcaption></figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-sm"><video class="aspect-[9/16] w-full bg-[#062719] object-cover" controls playsinline preload="none" aria-label="More Happy Adventures video 4"><source src="MoreHappy/Video4.mp4" type="video/mp4">Your browser does not support embedded videos.</video><figcaption class="p-3 text-xs font-semibold text-stone-700">Adventure 4</figcaption></figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-sm"><video class="aspect-[9/16] w-full bg-[#062719] object-cover" controls playsinline preload="none" aria-label="More Happy Adventures video 5"><source src="MoreHappy/Video5.mp4" type="video/mp4">Your browser does not support embedded videos.</video><figcaption class="p-3 text-xs font-semibold text-stone-700">Adventure 5</figcaption></figure>
+          <figure class="overflow-hidden rounded-2xl bg-white shadow-sm"><video class="aspect-[9/16] w-full bg-[#062719] object-cover" controls playsinline preload="none" aria-label="More Happy Adventures video 6"><source src="MoreHappy/Video6.mp4" type="video/mp4">Your browser does not support embedded videos.</video><figcaption class="p-3 text-xs font-semibold text-stone-700">Adventure 6</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#0A3622] text-white">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
+        <div class="flex items-center gap-4"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i class="fa-solid fa-certificate" aria-hidden="true"></i></span><div><strong class="block text-sm">KATO member</strong><span class="mt-1 block text-xs text-white/65">Professional standards you can trust</span></div></div>
+        <div class="flex items-center gap-4"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i class="fa-solid fa-earth-africa" aria-hidden="true"></i></span><div><strong class="block text-sm">Grounded in Kenya</strong><span class="mt-1 block text-xs text-white/65">Local knowledge, personal connections</span></div></div>
+        <div class="flex items-center gap-4"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span><div><strong class="block text-sm">Travel with confidence</strong><span class="mt-1 block text-xs text-white/65">Support from arrival to farewell</span></div></div>
+        <div class="flex items-center gap-4"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-[#D4AF37]/50 text-[#D4AF37]"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span><div><strong class="block text-sm">Leave a lighter footprint</strong><span class="mt-1 block text-xs text-white/65">Responsible partners and practices</span></div></div>
+      </div>
+    </section>
+
+    <section class="section-space bg-[#F8F9FA]">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:px-8">
+        <div><p class="eyebrow">Kind words, lasting memories</p><h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">The best journeys stay with you.</h2><p class="mt-5 max-w-md text-sm leading-7 text-stone-600">We measure a wonderful trip in the moments you bring home—and the care you felt along the way.</p><a class="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#0A3622]" href="about.html">Meet the people behind your trip <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <figure class="rounded-2xl bg-white p-7 shadow-sm md:translate-y-6"><div class="mb-5 text-sm tracking-[0.15em] text-[#B68F19]" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="text-sm leading-7 text-stone-700">“The Mara felt entirely our own. Our guide was exceptional, and every little detail had been thought through.”</blockquote><figcaption class="mt-6 border-t border-stone-100 pt-4"><strong class="block text-sm">Amelia & James</strong><span class="mt-1 block text-xs text-stone-500">London · Private safari</span></figcaption></figure>
+          <figure class="rounded-2xl bg-white p-7 shadow-sm"><div class="mb-5 text-sm tracking-[0.15em] text-[#B68F19]" aria-label="5 out of 5 stars">★★★★★</div><blockquote class="text-sm leading-7 text-stone-700">“More Happy Adventures managed our executive retreat seamlessly. Our team is already asking when we can return.”</blockquote><figcaption class="mt-6 border-t border-stone-100 pt-4"><strong class="block text-sm">Peter Mwangi</strong><span class="mt-1 block text-xs text-stone-500">Nairobi · Corporate travel</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="hero-coast px-5 py-20 text-center text-white md:py-28">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#E9CF71]">Your Kenya story starts here</p><h2 class="mx-auto mt-4 max-w-2xl text-3xl font-semibold md:text-5xl">Let’s make it one to remember.</h2><a class="gold-button mt-8 inline-flex rounded-lg px-7 py-3.5 text-sm font-bold" href="booking.html">Start planning</a>
+    </section>
+  </main>
+  <footer class="bg-[#062719] text-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div><a href="index.html" class="inline-flex items-center gap-3 text-sm font-extrabold tracking-wide" aria-label="More Happy Adventures home"><img class="h-14 w-14 rounded-xl bg-white object-contain" src="MoreHappyLogo.jpeg" alt="" width="56" height="56"><span>More Happy<br>Adventures</span></a><p class="mt-4 max-w-xs text-sm leading-6 text-white/65">Meaningful journeys across Kenya, created with care and a genuine sense of place.</p></div>
+      <div><h2 class="text-sm font-bold">Explore</h2><div class="mt-4 grid gap-3 text-sm text-white/65"><a class="hover:text-white" href="packages.html">Our journeys</a><a class="hover:text-white" href="about.html">About us</a><a class="hover:text-white" href="booking.html">Make an enquiry</a></div></div>
+      <div><h2 class="text-sm font-bold">Visit us</h2><p class="mt-4 text-sm leading-6 text-white/65">Westlands Business Park<br>Mpaka Road, Nairobi, Kenya</p><a class="mt-3 inline-block text-sm text-[#D4AF37]" href="contact.html">Get in touch</a></div>
+      <div><h2 class="text-sm font-bold">Speak with a local expert</h2><p class="mt-4 text-sm text-white/65">Monday–Friday · 8:30am–5:30pm EAT</p><div class="mt-3 grid gap-2 text-sm text-[#D4AF37]"><a class="hover:text-white" href="mailto:morehappyadventures@gmail.com">morehappyadventures@gmail.com</a><a class="hover:text-white" href="tel:+254721158703">Call 0721158703</a><a class="hover:text-white" href="https://wa.me/254721158703">WhatsApp 0721158703</a></div></div>
+    </div>
+    <div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-white/50 sm:flex-row sm:justify-between lg:px-8"><span>© 2026 More Happy Adventures. All rights reserved.</span><span>Travel thoughtfully. Travel well.</span></div></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse thoughtfully designed Kenya safari, coast and highland journeys by More Happy Adventures.">
+  <meta name="theme-color" content="#0A3622">
+  <title>Kenya Journeys & Safari Packages | More Happy Adventures</title>
+  <link rel="icon" type="image/jpeg" href="MoreHappyLogo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script type="module" src="assets/js/site.js"></script>
+</head>
+<body class="bg-white text-[#212529] antialiased">
+  <header class="glass-nav sticky top-0 z-40 text-white">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8" aria-label="Main navigation">
+      <a href="index.html" class="flex shrink-0 items-center gap-3" aria-label="More Happy Adventures home"><img class="h-14 w-14 rounded-xl bg-white object-contain" src="MoreHappyLogo.jpeg" alt="More Happy Adventures logo" width="56" height="56"><span class="max-w-36 text-sm font-extrabold leading-tight tracking-wide text-white sm:max-w-none">More Happy<br class="sm:hidden"> Adventures</span></a>
+      <div class="hidden items-center gap-7 text-sm font-medium md:flex"><a class="text-[#D4AF37]" href="packages.html" aria-current="page">Journeys</a><a class="transition hover:text-[#D4AF37]" href="about.html">Our story</a><a class="transition hover:text-[#D4AF37]" href="contact.html">Contact</a></div>
+      <div class="ml-auto flex items-center gap-3"><label class="sr-only" for="currency-selector">Display currency</label><select id="currency-selector" class="rounded-lg border border-white/25 bg-white/10 px-2 py-2 text-xs font-semibold text-white [&>option]:text-[#212529]" aria-label="Choose display currency"><option value="USD">USD $</option><option value="KES">KES Ksh</option><option value="EUR">EUR €</option></select><a href="booking.html" class="gold-button hidden rounded-lg px-4 py-2.5 text-sm font-bold sm:inline-flex">Plan your trip</a><button id="mobile-menu-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/25 md:hidden" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button></div>
+    </nav>
+    <div id="mobile-menu" class="mobile-menu border-t border-white/10 px-5 pb-4 md:hidden" hidden><div class="mx-auto grid max-w-7xl gap-1 text-sm font-medium"><a class="rounded-lg px-3 py-3 hover:bg-white/10" href="packages.html">Journeys</a><a class="rounded-lg px-3 py-3 hover:bg-white/10" href="about.html">Our story</a><a class="rounded-lg px-3 py-3 hover:bg-white/10" href="contact.html">Contact</a><a class="rounded-lg px-3 py-3 text-[#D4AF37]" href="booking.html">Plan your trip <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a></div></div>
+  </header>
+  <main>
+    <section class="hero-inner text-white">
+      <div class="mx-auto max-w-7xl px-5 py-20 md:py-28 lg:px-8">
+        <nav class="mb-8 text-xs text-white/70" aria-label="Breadcrumb"><a href="index.html" class="hover:text-white">Home</a><span class="px-2">/</span><span aria-current="page">Journeys</span></nav>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#E9CF71]">A little closer to the extraordinary</p><h1 class="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-6xl">Find your own Kenya.</h1><p class="mt-5 max-w-xl text-sm leading-7 text-white/80 md:text-base">Every itinerary is a starting point. Explore our signature experiences, then let our local team make them yours.</p>
+      </div>
+    </section>
+    <section class="mx-auto max-w-7xl px-5 py-14 lg:px-8" aria-labelledby="journey-list-heading">
+      <div class="grid gap-8 lg:grid-cols-[260px_1fr]">
+        <aside class="h-fit rounded-2xl border border-stone-200 bg-[#F8F9FA] p-6 lg:sticky lg:top-28">
+          <div class="mb-6"><p class="eyebrow">Make It Happy</p><h2 class="mt-2 text-xl font-bold">Filter journeys</h2></div>
+          <form id="package-filter-form">
+            <label class="mb-2 block text-sm font-semibold" for="package-search">Search destination</label><input id="package-search" class="form-control mb-5" name="search" type="search" placeholder="e.g. Mara, coast">
+            <label class="mb-2 block text-sm font-semibold" for="package-category">Journey style</label><select id="package-category" class="form-control" name="category"><option value="all">All experiences</option><option value="safari">Safari</option><option value="coast">Coast</option><option value="adventure">Adventure</option></select>
+            <button class="forest-button mt-5 w-full rounded-lg px-4 py-3 text-sm font-bold" type="reset">Clear filters</button>
+          </form>
+          <div class="mt-7 rounded-xl bg-[#0A3622] p-5 text-white"><i class="fa-solid fa-message text-[#D4AF37]" aria-hidden="true"></i><h3 class="mt-3 text-sm font-bold">Need a little guidance?</h3><p class="mt-2 text-xs leading-5 text-white/70">A Kenya-based travel expert can help you find the right fit.</p><a class="mt-4 inline-flex text-xs font-bold text-[#E9CF71]" href="contact.html">Talk to our team <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></a></div>
+        </aside>
+        <div>
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><p class="eyebrow">More Happy, More Tours, More Adventures</p><h2 id="journey-list-heading" class="mt-2 text-2xl font-semibold md:text-3xl">Signature journeys</h2></div><p class="text-xs text-stone-500">Prices shown per person · Customisable</p></div>
+          <div class="grid gap-6 md:grid-cols-2" data-package-grid></div>
+          <p id="package-empty-state" class="mt-8 rounded-xl bg-[#F8F9FA] p-8 text-center text-sm text-stone-600" hidden>No journeys match those filters. Try broadening your search.</p>
+          <div class="mt-10 rounded-2xl border border-[#E9E1C7] bg-[#FBF8ED] p-7 sm:flex sm:items-center sm:justify-between sm:gap-8"><div><p class="eyebrow">Something more personal?</p><h3 class="mt-2 text-xl font-semibold">Your trip should feel like yours.</h3><p class="mt-2 text-sm leading-6 text-stone-600">Tell us what you love, and we’ll shape a private itinerary around it.</p></div><a class="gold-button mt-5 inline-flex shrink-0 items-center gap-2 rounded-lg px-5 py-3 text-sm font-bold sm:mt-0" href="booking.html">Create a custom trip <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="package-dialog" class="m-auto max-h-[90vh] w-[min(92vw,760px)] overflow-auto rounded-2xl bg-white p-0 shadow-2xl backdrop:bg-[#062719]/70">
+    <div class="relative"><img data-dialog-image class="h-64 w-full object-cover sm:h-80" src="" alt=""><button data-dialog-close type="button" aria-label="Close journey details" class="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white text-[#0A3622] shadow"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <div class="p-6 sm:p-9"><p data-dialog-location class="text-sm font-medium text-stone-500"></p><h2 data-dialog-title class="mt-2 text-2xl font-bold sm:text-3xl"></h2><p data-dialog-duration class="mt-3 text-sm text-stone-600"></p><p data-dialog-summary class="mt-5 max-w-2xl text-sm leading-7 text-stone-600"></p><div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-stone-100 pt-5"><p><span class="text-xs text-stone-500">From per person</span><strong data-dialog-price class="mt-1 block text-xl text-[#0A3622]" data-price-usd=""></strong></p><a data-dialog-booking class="gold-button inline-flex rounded-lg px-5 py-3 text-sm font-bold" href="booking.html">Enquire about this trip</a></div></div>
+  </dialog>
+  <footer class="bg-[#062719] text-white"><div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-2 lg:grid-cols-4 lg:px-8"><div><a href="index.html" class="inline-flex items-center gap-3 text-sm font-extrabold tracking-wide" aria-label="More Happy Adventures home"><img class="h-14 w-14 rounded-xl bg-white object-contain" src="MoreHappyLogo.jpeg" alt="" width="56" height="56"><span>More Happy<br>Adventures</span></a><p class="mt-4 max-w-xs text-sm leading-6 text-white/65">Meaningful journeys across Kenya, created with care and a genuine sense of place.</p></div><div><h2 class="text-sm font-bold">Explore</h2><div class="mt-4 grid gap-3 text-sm text-white/65"><a class="hover:text-white" href="packages.html">Our journeys</a><a class="hover:text-white" href="about.html">About us</a><a class="hover:text-white" href="booking.html">Make an enquiry</a></div></div><div><h2 class="text-sm font-bold">Visit us</h2><p class="mt-4 text-sm leading-6 text-white/65">Westlands Business Park<br>Mpaka Road, Nairobi, Kenya</p><a class="mt-3 inline-block text-sm text-[#D4AF37]" href="contact.html">Get in touch</a></div><div><h2 class="text-sm font-bold">Speak with a local expert</h2><p class="mt-4 text-sm text-white/65">Monday–Friday · 8:30am–5:30pm EAT</p><div class="mt-3 grid gap-2 text-sm text-[#D4AF37]"><a class="hover:text-white" href="mailto:morehappyadventures@gmail.com">morehappyadventures@gmail.com</a><a class="hover:text-white" href="tel:+254721158703">Call 0721158703</a><a class="hover:text-white" href="https://wa.me/254721158703">WhatsApp 0721158703</a></div></div></div><div class="border-t border-white/10"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-white/50 sm:flex-row sm:justify-between lg:px-8"><span>© 2026 More Happy Adventures. All rights reserved.</span><span>Travel thoughtfully. Travel well.</span></div></div></footer>
+</body>
+</html>
