@@ -4,7 +4,7 @@ const CURRENCY_RATES = Object.freeze({
   EUR: { rate: 0.92, symbol: '€', locale: 'de-DE' },
 });
 
-const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/johngregory6400@gmail.com';
+const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/johngregory@gmail.com';
 
 const PACKAGES = Object.freeze([
   {
@@ -206,7 +206,7 @@ function setupContactForm() {
       status.textContent = 'Thanks for your message. Our team will be in touch.';
     } catch (error) {
       console.error('Unable to send contact message:', error);
-      status.textContent = 'We could not send your message. Please try again or email johngregory6400@gmail.com.';
+      status.textContent = 'We could not send your message. Please try again or email morehappyadventures@gmail.com.';
     } finally {
       submitButton.disabled = false;
     }
@@ -272,7 +272,7 @@ function setupBookingForm() {
       whatsappLink.hidden = false;
     } catch (error) {
       console.error('Unable to send booking enquiry:', error);
-      status.textContent = 'We could not send your enquiry. Please try again or email johngregory6400@gmail.com.';
+      status.textContent = 'We could not send your enquiry. Please try again or email morehappyadventures@gmail.com.';
       submitButton.disabled = false;
     }
   });
