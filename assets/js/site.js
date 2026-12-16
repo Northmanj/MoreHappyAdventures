@@ -4,6 +4,8 @@ const CURRENCY_RATES = Object.freeze({
   EUR: { rate: 0.92, symbol: '€', locale: 'de-DE' },
 });
 
+const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/johngregory6400@gmail.com';
+
 const PACKAGES = Object.freeze([
   {
     id: 'masai-mara',
@@ -176,12 +178,50 @@ function setupPackageDialog() {
   });
 }
 
+async function sendEmailForm(form, data = new FormData(form)) {
+  const response = await fetch(FORM_SUBMIT_ENDPOINT, {
+    method: 'POST',
+    body: data,
+    headers: { Accept: 'application/json' },
+  });
+  const result = await response.json();
+  if (!response.ok || String(result.success).toLowerCase() !== 'true') {
+    throw new Error(result.message || 'The email service rejected the submission.');
+  }
+}
+
+function setupContactForm() {
+  const form = document.querySelector('#contact-form');
+  if (!form) return;
+  const submitButton = form.querySelector('[type="submit"]');
+  const status = form.querySelector('[data-form-status]');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    submitButton.disabled = true;
+    status.textContent = 'Sending your message…';
+    try {
+      await sendEmailForm(form);
+      form.reset();
+      status.textContent = 'Thanks for your message. Our team will be in touch.';
+    } catch (error) {
+      console.error('Unable to send contact message:', error);
+      status.textContent = 'We could not send your message. Please try again or email johngregory6400@gmail.com.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
+
 function setupBookingForm() {
   const form = document.querySelector('#booking-form');
   if (!form) return;
   const packageSelect = form.querySelector('#booking-package');
   const currencySelect = form.querySelector('#booking-currency');
   const dateInput = form.querySelector('#start-date');
+  const submitButton = form.querySelector('[type="submit"]');
+  const status = form.querySelector('[data-booking-status]');
+  const whatsappLink = form.querySelector('[data-booking-whatsapp]');
   const today = new Date();
   dateInput.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
   const params = new URLSearchParams(window.location.search);
@@ -197,16 +237,20 @@ function setupBookingForm() {
     localStorage.setItem('more-happy-currency', currencySelect.value);
     updatePrices();
   });
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     const chosenPackage = packageSelect.selectedOptions[0];
     const currency = currencySelect.value;
     const estimate = formatPrice(Number(chosenPackage.dataset.packagePriceUsd), currency);
+    const submission = new FormData(form);
+    submission.set('package', chosenPackage.textContent.trim());
+    submission.set('estimate', `${estimate} per person`);
     const message = [
       'Hello More Happy Adventures Booking Desk, I would like to reserve a customized trip.',
       `- Client Name: ${String(data.get('fullName')).trim()}`,
+      `- Client Email: ${String(data.get('email')).trim()}`,
       `- Package Selected: ${chosenPackage.textContent.trim()}`,
       `- Group Size: ${data.get('guests')} Guests`,
       `- Target Date: ${data.get('startDate')}`,
@@ -214,7 +258,23 @@ function setupBookingForm() {
       `- Special Instructions: ${String(data.get('specialInstructions') || '').trim() || 'None'}`,
     ].join('\n');
     const whatsappNumber = '254721158703';
-    window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
+    whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    whatsappLink.target = '_blank';
+    whatsappLink.rel = 'noopener noreferrer';
+    whatsappLink.hidden = true;
+    submitButton.disabled = true;
+    status.textContent = 'Sending your trip enquiry…';
+    try {
+      await sendEmailForm(form, submission);
+      form.reset();
+      updatePrices();
+      status.textContent = 'Your trip enquiry was sent. You can also continue on WhatsApp.';
+      whatsappLink.hidden = false;
+    } catch (error) {
+      console.error('Unable to send booking enquiry:', error);
+      status.textContent = 'We could not send your enquiry. Please try again or email johngregory6400@gmail.com.';
+      submitButton.disabled = false;
+    }
   });
 }
 
@@ -224,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupMobileMenu();
   setupPackageFilters();
   setupPackageDialog();
+  setupContactForm();
   setupBookingForm();
   updatePrices();
 });
